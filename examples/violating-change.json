@@ -1,0 +1,4 @@
+{"changeId":"add-order-export","commitSha":"demo","design":"","testNames":[],
+ "files":{"src/main/java/client/ClientController.java":"@GetMapping(\"/clients\")\nlog.info(\"x {}\", orderId);\nString u = \"https://unknown.example/api\";",
+          "src/main/java/risk/Var.java":"class Var {}",
+          "openspec/specs/compliance/spec.md":"#### Scenario: Order IDs are masked (critical)"}}

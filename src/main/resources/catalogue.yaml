@@ -1,0 +1,16 @@
+# Published rule versions are immutable: any change needs a new version.
+rules:
+  - {id: LOG-001, version: 1, severity: HIGH, evaluator: logging, title: No unredacted order or trade data at INFO+,
+     reactions: {APPLY: ADVISE, ARCHIVE: BLOCK, CI: BLOCK}, config: {forbidden: '(?i)(order|trade)', helper: Redact}}
+  - {id: AUTH-001, version: 1, severity: HIGH, evaluator: authz, title: PII endpoints use the ABAC wrapper,
+     reactions: {APPLY: ADVISE, ARCHIVE: BLOCK, CI: BLOCK}, config: {path: /client/, annotation: '@AbacAuthorized'}}
+  - {id: RISK-001, version: 1, severity: HIGH, evaluator: modelRisk, title: Risk changes document model risk,
+     reactions: {APPLY: ADVISE, ARCHIVE: BLOCK, CI: BLOCK}, config: {path: /risk/, approvedModels: [MODEL-001]}}
+  - {id: NET-001, version: 1, severity: HIGH, evaluator: egress, title: Egress is declared and allow-listed,
+     reactions: {APPLY: ADVISE, ARCHIVE: BLOCK, CI: BLOCK}, config: {allow: [api.exchange.example]}}
+  - {id: TEST-001, version: 1, severity: MEDIUM, evaluator: testLinkage, title: Critical scenarios have named tests,
+     reactions: {APPLY: ADVISE, ARCHIVE: BLOCK, CI: ADVISE}, config: {}}
+actions:
+  deny: ['(?i)\b(prod|production)\b', '(?i)\b(curl|wget|nc|ssh|scp)\b']
+  approval: ['(?i)\b(rm|del|drop|truncate)\b']
+  ttlSeconds: 300
