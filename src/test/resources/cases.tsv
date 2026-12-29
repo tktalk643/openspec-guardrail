@@ -1,0 +1,19 @@
+L1	LOG-001	1	src/main/java/OrderService.java	log.info("id {}", orderId);		
+L2	LOG-001	1	src/main/java/OrderService.java	logger.error("x " + trade);		
+L3	LOG-001	0	src/main/java/OrderService.java	log.info("{}", Redact.mask(orderId));		
+L4	LOG-001	0	src/main/java/OrderService.java	log.debug("{}", orderId);		
+L5	LOG-001	0	src/main/java/OrderService.java	log.info("{}", borderWidth);		
+L6	LOG-001	1	src/main/java/OrderService.java	var ref = orderId; log.info("{}", ref);		
+A1	AUTH-001	1	src/main/java/client/C.java	@GetMapping("/a")		
+A2	AUTH-001	0	src/main/java/client/C.java	@AbacAuthorized @GetMapping("/a")		
+A3	AUTH-001	1	src/main/java/client/C.java	// TODO add @AbacAuthorized\n@GetMapping("/a")		
+R1	RISK-001	1	src/main/java/risk/Var.java	class Var {}		
+R2	RISK-001	0	src/main/java/risk/Var.java	class Var {}	## Model Risk Impact MODEL-001	
+R3	RISK-001	1	src/main/java/risk/Var.java	class Var {}	## Model Risk Impact MODEL-0019	
+N1	NET-001	1	src/main/java/OrderService.java	String u = "https://evil.example";		
+N2	NET-001	0	src/main/java/OrderService.java	String u = "https://api.exchange.example";	api.exchange.example	
+N3	NET-001	0	src/main/java/OrderService.java	// see https://docs.example		
+N4	NET-001	1	src/main/java/OrderService.java	String u = "https://" + host;		
+T1	TEST-001	1	openspec/specs/x/spec.md	#### Scenario: Order IDs are masked (critical)		
+T2	TEST-001	0	openspec/specs/x/spec.md	#### Scenario: Order IDs are masked (critical)		orderIdsAreMasked
+T3	TEST-001	1	openspec/specs/x/spec.md	#### Scenario: Order IDs are masked (critical)		orderIdsAreNotChecked
